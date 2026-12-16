@@ -22,14 +22,31 @@
 
     var $ = function (n) { return root.querySelector('[data-el="' + n + '"]'); };
 
-    // appear when the block comes into view
+    // appear right after the page title: Tilda starts its "fadein" late (after its own init),
+    // so wait for the title's t-animate_started class, then for the block to be in view
     var card = root.querySelector('.lp-card');
     if ('IntersectionObserver' in window) {
       card.classList.add('lp-pre');
+      var titleReady = false, inView = false, shown = false;
+      var show = function () {
+        if (shown || !titleReady || !inView) return;
+        shown = true;
+        requestAnimationFrame(function () { card.classList.add('lp-in'); card.classList.remove('lp-pre'); });
+      };
+      var title = null, rec = root.closest('.t-rec');
+      for (var p = rec && rec.previousElementSibling; p && !title; p = p.previousElementSibling)
+        title = p.querySelector && p.querySelector('.t-animate, [data-animate-style]');
+      if (!title || title.classList.contains('t-animate_started')) titleReady = true;
+      else {
+        var mo = new MutationObserver(function () {
+          if (title.classList.contains('t-animate_started')) { mo.disconnect(); titleReady = true; show(); }
+        });
+        mo.observe(title, { attributes: true, attributeFilter: ['class'] });
+        setTimeout(function () { mo.disconnect(); titleReady = true; show(); }, 4000); // safety net
+      }
       var io = new IntersectionObserver(function (en) {
         if (!en[0].isIntersecting) return;
-        io.disconnect();
-        requestAnimationFrame(function () { card.classList.add('lp-in'); card.classList.remove('lp-pre'); });
+        io.disconnect(); inView = true; show();
       }, { threshold: 0.05 });
       io.observe(card);
     }
