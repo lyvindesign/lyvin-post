@@ -1,18 +1,21 @@
 /* Lyvin Post block — design: Figma CLAUDE-DATA-BASE, frame "Lyvin Hotels_Careers" / Hero Section (1542:68) */
-.lp{--card:#f0ece5;--ink:#22201e;--mute:#8b8a88;--line:rgba(34,32,30,.12);color:var(--ink);font-family:NeueMontreal,Arial,sans-serif;font-weight:300;font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.lp{--card:#fff;--soft:#f7f5f2;--ink:#22201e;--mute:#8b8a88;--line:rgba(34,32,30,.12);color:var(--ink);font-family:NeueMontreal,Arial,sans-serif;font-weight:300;font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased}
 .lp *{box-sizing:border-box;min-width:0}
-/* card width = reviews plate on lyvin.co/melasti (Zero Block breakpoints) */
+/* card width = vacancies field on /careers (same breakpoints as the reviews plate on /melasti) */
 .lp-card{width:1856px;margin:0 auto;background:var(--card);border-radius:24px;padding:24px 24px 32px}
 @media (max-width:1919px){.lp-card{width:1664px}}
 @media (max-width:1727px){.lp-card{width:1376px}}
 @media (max-width:1439px){.lp-card{width:1136px}}
 @media (max-width:1199px){.lp-card{width:916px}}
-@media (max-width:979px){.lp-card{width:100%}}
+@media (max-width:979px){.lp-card{width:608px}}
+@media (max-width:639px){.lp-card{width:448px}}
+@media (max-width:479px){.lp-card{width:358px}}
+@media (max-width:389px){.lp-card{width:288px}}
 
 /* top row */
 .lp-top{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
 .lp-cap{font-weight:500;font-size:14px;line-height:1.4;color:var(--mute);margin:0;text-transform:uppercase}
-.lp-dl{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:45px;background:var(--ink);color:#fff!important;text-decoration:none!important;font-weight:400;font-size:14px;text-transform:uppercase;white-space:nowrap;transition:opacity .2s}
+.lp-dl{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 16px;border-radius:45px;background:var(--ink);color:#fff!important;text-decoration:none!important;font-weight:400;font-size:12px;text-transform:uppercase;white-space:nowrap;transition:opacity .2s}
 .lp-dl:hover{opacity:.85}
 
 /* spread */
@@ -26,9 +29,8 @@
 
 /* pagination pill */
 .lp-bar{display:flex;justify-content:center;margin-top:40px}
-.lp-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:66px}
-.lp-pill button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s}
-.lp-pill button:hover{background:var(--card)}
+.lp-pill{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:66px}
+.lp-pill button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft)!important;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;outline:none}
 .lp-pill svg{width:20px;height:20px}
 .lp-count{font-weight:400;font-size:16px;line-height:1.4;min-width:55px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 
@@ -36,14 +38,13 @@
 .lp-div{height:1px;background:var(--line);margin:80px 0 30px}
 .lp-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:22px}
 .lp-item{display:flex;flex-direction:column;gap:12px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit}
-.lp-item img{width:100%;aspect-ratio:1000/1415;object-fit:cover;display:block;box-shadow:0 10px 32px rgba(0,0,0,0);transition:box-shadow .35s ease}
-.lp-item:hover img{box-shadow:0 10px 32px rgba(0,0,0,.18)}
+.lp-item img{width:100%;aspect-ratio:1000/1415;object-fit:cover;display:block;transition:transform .35s ease}
+.lp-item:hover img{transform:translateY(-4px)}
 .lp-item b{display:block;font-weight:500;font-size:14px;text-transform:uppercase}
 .lp-item span{display:block;font-weight:300;font-size:14px;line-height:1.45;color:var(--mute);margin-top:4px}
-.lp-item[aria-current=true] b::after{content:" · Reading";color:var(--mute);font-weight:300;text-transform:none}
 .lp-item:focus-visible,.lp-pill button:focus-visible,.lp-dl:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 @media (max-width:1200px){.lp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:979px){.lp-card{padding:20px 16px 24px}.lp-shift{max-width:100%}.lp-stage,.lp-bar{margin-top:24px}.lp-div{margin:48px 0 24px}.lp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:979px){.lp-card{padding:20px 16px 32px}.lp-shift{max-width:100%}.lp-stage,.lp-bar{margin-top:24px}.lp-div{margin:48px 0 24px}.lp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:639px){.lp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.lp *{transition:none!important;animation:none!important}}
