@@ -50,7 +50,7 @@
         width: 500, height: 707, size: 'stretch',
         minWidth: 280, maxWidth: 1000, minHeight: 396, maxHeight: 1415,
         showCover: true, usePortrait: true, mobileScrollSupport: true,
-        maxShadowOpacity: .35, flippingTime: 1000, showPageCorners: false, swipeDistance: 20
+        maxShadowOpacity: .35, flippingTime: 1000, showPageCorners: true, swipeDistance: 20
       });
       flip.loadFromHTML(book.querySelectorAll('.lp-page'));
 
@@ -76,7 +76,7 @@
       $('cur').textContent = issue.title + ' · ' + issue.headline;
       $('sub').textContent = issue.season;
       var dl = $('dl');
-      if (issue.pdf) { dl.href = url(issue.pdf); dl.style.display = ''; } else dl.style.display = 'none';
+      if (issue.pdf) { dl.href = url(issue.pdf); dl.dataset.name = issue.pdf.split('/').pop(); dl.style.display = ''; } else dl.style.display = 'none';
       root.querySelectorAll('.lp-card').forEach(function (c) { c.setAttribute('aria-current', c.dataset.id == issue.id); });
       count();
     }
@@ -86,6 +86,19 @@
       return (m && issues.find(function (x) { return x.id == m[1]; })) || issues[0];
     }
 
+    // download the PDF straight away instead of opening it in a tab
+    $('dl').addEventListener('click', function (e) {
+      var a = e.currentTarget; if (a.dataset.busy) { e.preventDefault(); return; }
+      e.preventDefault();
+      var label = a.textContent; a.dataset.busy = '1'; a.textContent = 'Downloading…';
+      fetch(a.href).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        var u = URL.createObjectURL(b), t = document.createElement('a');
+        t.href = u; t.download = a.dataset.name || 'Lyvin_Post.pdf';
+        document.body.appendChild(t); t.click(); t.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      }).catch(function () { window.open(a.href, '_blank'); })
+        .then(function () { a.textContent = label; delete a.dataset.busy; });
+    });
     $('prev').onclick = function () { flip && flip.flipPrev(); };
     $('next').onclick = function () { flip && flip.flipNext(); };
     document.addEventListener('keydown', function (e) {
