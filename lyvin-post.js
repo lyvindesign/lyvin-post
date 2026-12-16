@@ -7,16 +7,17 @@
     if (!root || root.dataset.ready) return;
     root.dataset.ready = '1';
     root.className = 'lp';
+    var chev = function (d) { return '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="' + (d < 0 ? 'M12.5 4.5 7 10l5.5 5.5' : 'M7.5 4.5 13 10l-5.5 5.5') + '" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
     root.innerHTML =
-      '<div class="lp-in">' +
-      '<div class="lp-head"><h2>Lyvin Post</h2><p>Our in-villa newspaper: island culture, people, food and the season’s events. A new issue every four months.</p></div>' +
-      '<div class="lp-top"><div><p class="lp-cur" data-el="cur">&nbsp;</p><p class="lp-sub" data-el="sub">&nbsp;</p></div>' +
-      '<a class="lp-dl" data-el="dl" href="#" target="_blank" rel="noopener" download>Download PDF ↓</a></div>' +
+      '<div class="lp-card">' +
+      '<div class="lp-top"><p class="lp-cap" data-el="cur">&nbsp;</p>' +
+      '<a class="lp-dl" data-el="dl" href="#" target="_blank" rel="noopener">Download PDF</a></div>' +
       '<div class="lp-stage" data-el="stage"><div class="lp-load">Loading issue…</div></div>' +
-      '<div class="lp-bar"><button type="button" data-el="prev" aria-label="Previous page">←</button>' +
+      '<div class="lp-bar"><div class="lp-pill"><button type="button" data-el="prev" aria-label="Previous page">' + chev(-1) + '</button>' +
       '<span class="lp-count" data-el="count">–</span>' +
-      '<button type="button" data-el="next" aria-label="Next page">→</button></div>' +
-      '<div class="lp-arch"><h3>All issues</h3><div class="lp-row" data-el="row"></div></div>' +
+      '<button type="button" data-el="next" aria-label="Next page">' + chev(1) + '</button></div></div>' +
+      '<div class="lp-div"></div><p class="lp-cap">All issues</p>' +
+      '<div class="lp-grid" data-el="row"></div>' +
       '</div>';
 
     var $ = function (n) { return root.querySelector('[data-el="' + n + '"]'); };
@@ -73,11 +74,10 @@
       var first = book.querySelector('img');
       var done = function () { var l = st.querySelector('.lp-load'); if (l) l.remove(); };
       first.complete ? done() : first.addEventListener('load', done);
-      $('cur').textContent = issue.title + ' · ' + issue.headline;
-      $('sub').textContent = issue.season;
+      $('cur').textContent = issue.title + '  ·  ' + issue.season;
       var dl = $('dl');
       if (issue.pdf) { dl.href = url(issue.pdf); dl.dataset.name = issue.pdf.split('/').pop(); dl.style.display = ''; } else dl.style.display = 'none';
-      root.querySelectorAll('.lp-card').forEach(function (c) { c.setAttribute('aria-current', c.dataset.id == issue.id); });
+      root.querySelectorAll('.lp-item').forEach(function (c) { c.setAttribute('aria-current', c.dataset.id == issue.id); });
       count();
     }
 
@@ -113,16 +113,16 @@
     fetch(BASE + 'issues.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (list) {
       issues = list.sort(function (a, b) { return b.id - a.id; });
       $('row').innerHTML = issues.map(function (x) {
-        return '<button type="button" class="lp-card" data-id="' + esc(x.id) + '">' +
-          '<img src="' + esc(url(x.folder + '/01.webp')) + '" alt="" loading="lazy">' +
-          '<b>' + esc(x.title) + '</b><span>' + esc(x.season) + '</span></button>';
+        return '<button type="button" class="lp-item" data-id="' + esc(x.id) + '">' +
+          '<img src="' + esc(url(x.folder + '/01.webp')) + '" alt="' + esc(x.title + ', cover') + '" loading="lazy">' +
+          '<div><b>' + esc(x.title) + '</b><span>' + esc(x.season) + '</span></div></button>';
       }).join('');
       $('row').addEventListener('click', function (e) {
-        var b = e.target.closest('.lp-card'); if (!b) return;
+        var b = e.target.closest('.lp-item'); if (!b) return;
         var x = issues.find(function (i) { return i.id == b.dataset.id; });
         history.replaceState(null, '', '#issue-' + x.id);
         open(x);
-        root.scrollIntoView({ behavior: 'smooth' });
+        $('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
       open(fromHash());
     }).catch(function () { $('stage').textContent = 'Could not load issues.'; });
