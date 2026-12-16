@@ -55,6 +55,19 @@
       });
       flip.loadFromHTML(book.querySelectorAll('.lp-page'));
 
+      // sharp pages: switch pages around the current one to the 2000px version (issue.hd)
+      var imgs = book.querySelectorAll('img');
+      var sharpen = function (idx) {
+        if (!issue.hd) return;
+        var land = flip.getOrientation() === 'landscape';
+        var pw = Math.round(book.clientWidth / (land ? 2 : 1)) || 600;
+        for (var k = Math.max(0, idx - 2); k <= Math.min(imgs.length - 1, idx + 5); k++) {
+          var im = imgs[k], lo = url(issue.folder + '/' + pad(k + 1) + '.webp'), hi = url(issue.folder + '/' + pad(k + 1) + '@2x.webp');
+          if (!im.dataset.hd) { im.srcset = lo + ' 1000w, ' + hi + ' 2000w'; im.dataset.hd = '1'; }
+          im.sizes = pw + 'px';
+        }
+      };
+
       // closed paper sits in the centre, open spread too
       var center = function (idx) {
         var n = flip.getPageCount(), land = flip.getOrientation() === 'landscape';
@@ -67,9 +80,10 @@
         if (dir === 0) center(i === 0 ? 1 : i + 2 >= n - 1 ? n - 1 : i + 2);
         else if (dir === 1) center(i <= 2 ? 0 : i - 2);
       });
-      flip.on('flip', function (e) { center(e.data); count(); });
-      flip.on('changeOrientation', function () { center(flip.getCurrentPageIndex()); count(); });
+      flip.on('flip', function (e) { center(e.data); count(); sharpen(e.data); });
+      flip.on('changeOrientation', function () { center(flip.getCurrentPageIndex()); count(); sharpen(flip.getCurrentPageIndex()); });
       center(0);
+      sharpen(0);
 
       var first = book.querySelector('img');
       var done = function () { var l = st.querySelector('.lp-load'); if (l) l.remove(); };

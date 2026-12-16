@@ -1,4 +1,4 @@
 [
-{"id": 2, "title": "Issue N°2", "season": "Winter 2026–27", "headline": "Yessiow’s Yellow", "folder": "issues/02", "pages": 16, "pdf": "issues/02/Lyvin_Post_2.pdf"},
-{"id": 1, "title": "Issue N°1", "season": "Summer 2026", "headline": "The Undagi of Our Time", "folder": "issues/01", "pages": 16, "pdf": "issues/01/Lyvin_Post_1.pdf"}
+{"id": 2, "title": "Issue N°2", "season": "Winter 2026–27", "headline": "Yessiow’s Yellow", "folder": "issues/02", "pages": 16, "pdf": "issues/02/Lyvin_Post_2.pdf", "hd": true},
+{"id": 1, "title": "Issue N°1", "season": "Summer 2026", "headline": "The Undagi of Our Time", "folder": "issues/01", "pages": 16, "pdf": "issues/01/Lyvin_Post_1.pdf", "hd": true}
 ]
