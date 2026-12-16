@@ -1,13 +1,16 @@
 /* Lyvin Post block — design: Figma CLAUDE-DATA-BASE, frame "Lyvin Hotels_Careers" / Hero Section (1542:68) */
 .lp{--card:#fff;--soft:#f7f5f2;--ink:#22201e;--mute:#8b8a88;--line:rgba(34,32,30,.12);color:var(--ink);font-family:NeueMontreal,Arial,sans-serif;font-weight:300;font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased}
 .lp *{box-sizing:border-box;min-width:0}
-/* card width = reviews plate on lyvin.co/melasti (Zero Block breakpoints) */
+/* card width = vacancies field on /careers (same breakpoints as the reviews plate on /melasti) */
 .lp-card{width:1856px;margin:0 auto;background:var(--card);border-radius:24px;padding:24px 24px 32px}
 @media (max-width:1919px){.lp-card{width:1664px}}
 @media (max-width:1727px){.lp-card{width:1376px}}
 @media (max-width:1439px){.lp-card{width:1136px}}
 @media (max-width:1199px){.lp-card{width:916px}}
-@media (max-width:979px){.lp-card{width:100%}}
+@media (max-width:979px){.lp-card{width:608px}}
+@media (max-width:639px){.lp-card{width:448px}}
+@media (max-width:479px){.lp-card{width:358px}}
+@media (max-width:389px){.lp-card{width:288px}}
 
 /* top row */
 .lp-top{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
@@ -42,8 +45,6 @@
 .lp-item:focus-visible,.lp-pill button:focus-visible,.lp-dl:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 @media (max-width:1200px){.lp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* edge-to-edge plate: bottom space as in the reviews block (48px, 40px at 320) */
-@media (max-width:979px){.lp-card{padding:20px 16px 48px}.lp-shift{max-width:100%}.lp-stage,.lp-bar{margin-top:24px}.lp-div{margin:48px 0 24px}.lp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:979px){.lp-card{padding:20px 16px 32px}.lp-shift{max-width:100%}.lp-stage,.lp-bar{margin-top:24px}.lp-div{margin:48px 0 24px}.lp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:639px){.lp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:389px){.lp-card{padding-bottom:40px}}
 @media (prefers-reduced-motion:reduce){.lp *{transition:none!important;animation:none!important}}
