@@ -25,7 +25,8 @@
     // appear right after the page title: Tilda starts its "fadein" late (after its own init),
     // so wait for the title's t-animate_started class, then for the block to be in view
     var card = root.querySelector('.lp-card');
-    if ('IntersectionObserver' in window) {
+    // no appear animation on mobile/tablet (< 980px)
+    if ('IntersectionObserver' in window && !window.matchMedia('(max-width: 979px)').matches) {
       card.classList.add('lp-pre');
       var titleReady = false, inView = false, shown = false;
       var show = function () {
