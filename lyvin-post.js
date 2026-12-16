@@ -21,6 +21,18 @@
       '</div>';
 
     var $ = function (n) { return root.querySelector('[data-el="' + n + '"]'); };
+
+    // appear when the block comes into view
+    var card = root.querySelector('.lp-card');
+    if ('IntersectionObserver' in window) {
+      card.classList.add('lp-pre');
+      var io = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        requestAnimationFrame(function () { card.classList.add('lp-in'); card.classList.remove('lp-pre'); });
+      }, { threshold: 0.05 });
+      io.observe(card);
+    }
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var pad = function (n) { return String(n).padStart(2, '0'); };
     var url = function (p) { return /^https?:/.test(p) ? p : BASE + p; };
