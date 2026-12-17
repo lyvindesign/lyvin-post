@@ -13,9 +13,9 @@
 @media (max-width:389px){.lp-card{width:288px}}
 
 /* top row */
-.lp-top{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.lp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
 .lp-cap{font-weight:500;font-size:14px;line-height:1.4;color:var(--mute);margin:0;text-transform:uppercase}
-.lp-dl{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 16px;border-radius:45px;background:var(--ink);color:#fff!important;text-decoration:none!important;font-weight:400;font-size:12px;text-transform:uppercase;white-space:nowrap;transition:opacity .2s}
+.lp-dl{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:45px;background:var(--ink);color:#fff!important;text-decoration:none!important;font-weight:400;font-size:14px;text-transform:uppercase;white-space:nowrap;transition:opacity .2s}
 .lp-dl:hover{opacity:.85}
 
 /* spread */

@@ -118,7 +118,7 @@
       var first = book.querySelector('img');
       var done = function () { var l = st.querySelector('.lp-load'); if (l) l.remove(); };
       first.complete ? done() : first.addEventListener('load', done);
-      $('cur').textContent = issue.title + '  ·  ' + issue.season;
+      $('cur').textContent = issue.title;
       var dl = $('dl');
       if (issue.pdf) { dl.href = url(issue.pdf); dl.dataset.name = issue.pdf.split('/').pop(); dl.style.display = ''; } else dl.style.display = 'none';
       root.querySelectorAll('.lp-item').forEach(function (c) { c.setAttribute('aria-current', c.dataset.id == issue.id); });
